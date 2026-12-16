@@ -1,0 +1,42 @@
+@media screen{
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 85%,#32645b,transparent 55%),#123a3c}
+header main{position:relative;z-index:1}
+header:before,header:after{content:"";position:absolute;width:52vw;aspect-ratio:1;border:1px solid #efd19a55;border-radius:50%;right:-6%;top:10%}
+header:after{right:-10%;top:5%}
+header img{box-shadow:9px 9px 0 #efd19a}
+nav a:hover{color:#28655d}
+#experiencia article{position:relative;padding:28px 0 32px 26px;border-left:1px solid #acc2b8}
+#experiencia article:before{content:"";position:absolute;left:-6px;top:36px;background:#28655d;border-radius:50%;width:11px;height:11px;box-shadow:0 0 0 5px #fcfbf6}
+h2:after{content:"";display:block;height:3px;width:54px;background:#c39655;margin-top:16px}
+.preview{font-size:15px;border:1px solid #28655d;color:#21534e;background:transparent;border-radius:24px;padding:9px 17px}
+.preview:hover{background:#21534e;color:white}
+dialog{width:min(840px,95vw);border:0;padding:0;background:#fcfbf6;color:inherit;border-radius:12px}
+dialog::backdrop{background:#092426cc;backdrop-filter:blur(5px)}
+dialog div{display:flex;align-items:center;justify-content:space-between;padding:12px 4%;gap:8px}
+dialog button{margin:0;padding:7px 14px;font-size:15px}
+dialog img{width:100%;max-height:60vh;object-fit:contain;border-radius:0;user-select:none;background:white}
+body:has(dialog[open]){overflow:hidden}
+#avance{position:fixed;top:0;left:0;width:100%;height:4px;background:#d3a75c;transform-origin:left;z-index:4;transform:scaleX(0)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}}
+@keyframes portrait{from{opacity:0;clip-path:inset(100% 0 0)}to{opacity:1;clip-path:inset(0 -12px -12px 0)}}
+@keyframes drift{to{transform:translate(-5%,6%)}}
+header:before,header:after{animation:drift 8s ease-in-out infinite alternate}
+header:after{animation-delay:-4s}
+header main div>*,dialog[open],details[open] ul{animation:rise .65s ease-out both}
+header h1{animation-delay:.12s!important}header p{animation-delay:.23s!important}header .btn,header button{animation-delay:.35s!important}
+header img{animation:portrait 1s ease-in-out both}
+.waiting{opacity:0;transform:translateY(26px)}
+.appear{transition:opacity .65s,transform .65s}
+button,.btn{transition:background .25s,box-shadow .25s}
+button:hover,.btn:hover{box-shadow:0 5px 16px #14383133}
+}
+@media print{dialog,#avance{display:none!important}}
+@media screen{
+.academic{display:block;margin:10px 0 16px;padding:6px 14px;font-size:14px}
+dialog strong{line-height:1.25;font-size:clamp(14px,2vw,18px)}
+dialog img{max-height:65dvh}
+#formacion+section li{padding:6px 0}
+}
